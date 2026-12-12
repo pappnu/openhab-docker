@@ -1,6 +1,11 @@
 #!/bin/bash
 set -e
 
+# Forcibly clear cache as the JavaScript engine or the heating optimizer addon frequently get
+# stuck after even just a patch level update of openHAB
+rm -rf /openhab/userdata/tmp/*
+rm -rf /openhab/userdata/cache/*
+
 # https://community.openhab.org/t/user-creation-management-on-initial-start-of-openhab-on-docker-kubernetes/141654/12
 # Ensure that the openhab user is used as otherwise some files receive wrong ownership and the main instance of
 # openHAB fails to start at the end to the Docker entrypoint
@@ -52,8 +57,3 @@ else
     fi
     echo "All Java processes have terminated."
 fi
-
-# Forcibly clear cache as the JavaScript engine or the heating optimizer addon frequently get
-# stuck after even just a patch level update of openHAB
-rm -rf /openhab/userdata/tmp/*
-rm -rf /openhab/userdata/cache/*
