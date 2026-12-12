@@ -1,6 +1,6 @@
 services:
   openhab:
-    image: openhab/openhab:latest-alpine
+    image: openhab/openhab:latest-debian
     container_name: openhab
     restart: unless-stopped
     # network_mode: host # required for UPnP discovery
