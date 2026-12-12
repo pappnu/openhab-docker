@@ -57,3 +57,6 @@ else
     fi
     echo "All Java processes have terminated."
 fi
+
+rm -rf /openhab/userdata/tmp/*
+rm -rf /openhab/userdata/cache/*
