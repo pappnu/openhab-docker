@@ -52,10 +52,10 @@ else
         find_java_pids
         if ((${#java_pids[@]} > 0)); then
             echo "ERROR: Java process(es) remain after SIGKILL: ${java_pids[*]}." >&2
-            exit 1
+        else
+            echo "All Java processes have terminated."
         fi
     fi
-    echo "All Java processes have terminated."
 fi
 
 rm -rf /openhab/userdata/tmp/*
